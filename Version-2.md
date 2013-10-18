@@ -11,7 +11,12 @@ Alongside this transfer, Stripe has released version 2.0.0 of the bindings, whic
 
 Version 2.0.0 is mostly compatible with earlier versions. There are a few differences that are important to note:
 
-* We now use camel-case for resources and method names, so `stripe.customers.update_subscription`, for example, is now `stripe.customer.updateSubscription`.
+* We now use camel-case for resources and method names, so:
+ * `stripe.customers.update_subscription` is now `stripe.customer.updateSubscription`
+ * `stripe.invoice_items` is now `stripe.invoiceItems`
+ * etc.
 * `stripe.token` is now `stripe.tokens` (pluralized)
+* All `create` methods take an object as the first argument.
+ * What was `stripe.invoices.create(customer.id)` is now `stripe.invoices.create({customer: customer.id})`
 
 It is also important for you to [check what version of the Stripe REST API you're currently consuming](https://github.com/stripe/stripe-node/wiki/REST-API-Version).
