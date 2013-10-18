@@ -1,3 +1,3 @@
- * [Version 2 Overview](Version-2)
- * [REST API Version](REST-API-Version)
- * [Error Handling](Error-Handling)
+ * [Version 2 Overview](wiki/Version-2)
+ * [REST API Version](wiki/REST-API-Version)
+ * [Error Handling](wiki/Error-Handling)
