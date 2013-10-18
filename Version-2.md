@@ -18,5 +18,6 @@ Version 2.0.0 is mostly compatible with earlier versions. There are a few differ
 * `stripe.token` is now `stripe.tokens` (pluralized)
 * All `create` methods take an object as the first argument.
  * What was `stripe.invoices.create(customer.id)` is now `stripe.invoices.create({customer: customer.id})`
+* Error objects returned to you via `callback(err)` or a reject promise are different. [Read more about error handling](https://github.com/stripe/stripe-node/wiki/Error-Handling).
 
 It is also important for you to [check what version of the Stripe REST API you're currently consuming](https://github.com/stripe/stripe-node/wiki/REST-API-Version).
