@@ -1,4 +1,4 @@
-On October 18th 2013 the `node-stripe` repo (originally created by [Ask Bjørn Hansen](Ask Bjørn Hansen)) was transferred to [github.com/stripe/stripe-node](http://github.com/stripe/stripe-node/), where it will continue to be officially maintained by Stripe.
+On October 18th 2013 the `node-stripe` repo (originally created by [Ask Bjørn Hansen](Ask Bjørn Hansen)) was transferred to [stripe/stripe-node](http://github.com/stripe/stripe-node/), where it will continue to be officially maintained by Stripe.
 
 Alongside this transfer, Stripe has released version 2.0.0 of the bindings, which includes the following new features:
 
