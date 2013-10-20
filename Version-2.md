@@ -4,7 +4,7 @@ Alongside this transfer, Stripe has released version 2.0.0 of the bindings, whic
 
  * Added various missing resources (disputes, cards, etc.)
  * Refactored the codebase: cleanliness and testability were the priorities
- * Added a test suite (integration and unit tests)
+ * Renewed the test suite (including integration and unit tests)
  * All resource methods now return promises (in addition to supporting callbacks)
 
 ### Incompatibilities with < 2.0.0
