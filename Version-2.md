@@ -1,4 +1,4 @@
-On October 18th 2013 the `node-stripe` repo (originally created by [Ask Bjørn Hansen](Ask Bjørn Hansen)) was transferred to [stripe/stripe-node](http://github.com/stripe/stripe-node/), where it will continue to be officially maintained by Stripe.
+On October 18th 2013 the `node-stripe` repo (originally created by [Ask Bjørn Hansen](http://www.askask.com/)) was transferred to [stripe/stripe-node](http://github.com/stripe/stripe-node/), where it will continue to be officially maintained by Stripe.
 
 Alongside this transfer, Stripe has released version 2.0.0 of the bindings, which includes the following new features:
 
@@ -18,6 +18,6 @@ Version 2.0.0 is mostly compatible with earlier versions. There are a few differ
 * `stripe.token` is now `stripe.tokens` (pluralized)
 * All `create` methods take an object as the first argument.
  * What was `stripe.invoices.create(customer.id)` is now `stripe.invoices.create({customer: customer.id})`
-* Error objects returned to you via `callback(err)` or a rejected promise are structured differently. [Read more about error handling](https://github.com/stripe/stripe-node/wiki/Error-Handling).
+* Error objects returned to you via `callback(err)` or a rejected promise are structured differently. [Read more about error handling](Error-Handling).
 
-It is also important for you to [check what version of the Stripe REST API you're currently consuming](https://github.com/stripe/stripe-node/wiki/REST-API-Version).
+It is also important for you to [check what version of the Stripe REST API you're currently consuming](REST-API-Version).
