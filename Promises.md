@@ -13,7 +13,20 @@ stripe.customers.create({...})
   .then(function(customer){...}, function(err) {...});
 ```
 
+Here's an example of creating a customer and then a new charge for that customer:
 
-
-
-
+```js
+stripe.customers.create({
+  email: 'foo-customer@example.com'
+}).then(function(customer) {
+  return stripe.charges.create({
+    amount: 1600,
+    currency: 'usd',
+    customer: customer.id
+  });
+}).then(function(charge) {
+  // New charge created on a new customer
+}, function(err) {
+  // Deal with an error
+});
+```
