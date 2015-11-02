@@ -21,7 +21,7 @@ switch (err.type) {
     // A declined card error
     err.message; // => e.g. "Your card's expiration year is invalid."
     break;
-  case 'StripeInvalidRequest':
+  case 'StripeInvalidRequestError':
     // Invalid parameters were supplied to Stripe's API
     break;
   case 'StripeAPIError':
