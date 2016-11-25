@@ -33,5 +33,8 @@ switch (err.type) {
   case 'StripeAuthenticationError':
     // You probably used an incorrect API key
     break;
+  case 'StripeRateLimitError':
+    // Too many requests hit the API too quickly
+    break;
 }
 ```
