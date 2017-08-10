@@ -1,5 +1,6 @@
  * [Version 2 Overview](wiki/Version-2)
  * [REST API Version](wiki/REST-API-Version)
  * [Error Handling](wiki/Error-Handling)
+ * [Passing Options](wiki/Passing-Options)
  * [Using Stripe Connect](wiki/Using-Stripe-Connect-with-node.js)
  * [Promises](wiki/Promises)
