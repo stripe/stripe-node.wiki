@@ -49,4 +49,6 @@ The following table contains the list of deprecated methods which have been remo
 | `transfers.cancel()` | `payouts.cancel()` | [Link](https://stripe.com/docs/api/payouts/cancel?lang=node) |
 | `transfers.listTransactions()` | `balanceTransactions.list()` with `{'payout': <payout_id>}` | [Link](https://stripe.com/docs/api/balance/balance_history?lang=node#balance_history-payout)* |
 
-All methods under `recipientCards` have also been removed. These methods don't have any replacement -- recipients themselves have been deprecated for a long time and replaced by [Stripe Connect](https://stripe.com/docs/connect).
+- The `getMetadata()` and `setMetadata` methods have been removed on all resources. [Link](https://stripe.com/docs/api/metadata?lang=node) can be retrieved using the standard `retrieve()` and `list()` methods, and set using the standard `create()` and `update()` methods.
+
+- All methods under `recipientCards` have also been removed. These methods don't have any replacement -- recipients themselves have been deprecated for a long time and replaced by [Stripe Connect](https://stripe.com/docs/connect).
