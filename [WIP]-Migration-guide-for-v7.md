@@ -1,0 +1,48 @@
+## Removed methods
+
+| Removed method | Replacement | API Reference |
+|---|---|---|
+| `applicationFees.refund()` | `applicationFees.createRefund()` | [Link](https://stripe.com/docs/api/fee_refunds/create?lang=node) |
+| `balance.listTransactions()` | `balanceTransactions.list()` | [Link](https://stripe.com/docs/api/balance/balance_history?lang=node)* |
+| `balance.retrieveTransaction()` | `balanceTransactions.retrieve()` | [Link](https://stripe.com/docs/api/balance/balance_transaction_retrieve?lang=node)* |
+| `chargeRefunds.create()` | `refunds.create()` | [Link](https://site.stripe.com/docs/api/refunds/create?lang=node) |
+| `chargeRefunds.list()` | `refunds.list()` | [Link](https://site.stripe.com/docs/api/refunds/list?lang=node) |
+| `chargeRefunds.retrieve()` | `refunds.retrieve()` | [Link](https://site.stripe.com/docs/api/refunds/retrieve?lang=node) |
+| `chargeRefunds.update()` | `refunds.update()` | [Link](https://site.stripe.com/docs/api/refunds/update?lang=node) |
+| `charges.refund()` | `refunds.create()` | [Link](https://site.stripe.com/docs/api/refunds/create?lang=node) |
+| `charges.updateDispute()` | `disputes.update()` | [Link](https://site.stripe.com/docs/api/disputes/update?lang=node) |
+| `charges.closeDispute()` | `disputes.close()` | [Link](https://site.stripe.com/docs/api/disputes/close?lang=node) |
+| `charges.createRefund()` | `refunds.create()` | [Link](https://site.stripe.com/docs/api/refunds/create?lang=node) |
+| `charges.listRefunds()` | `refunds.list()` | [Link](https://site.stripe.com/docs/api/refunds/list?lang=node) |
+| `charges.retrieveRefund()` | `refunds.retrieve()` | [Link](https://site.stripe.com/docs/api/refunds/retrieve?lang=node) |
+| `charges.updateRefund()` | `refunds.update()` | [Link](https://site.stripe.com/docs/api/refunds/update?lang=node) |
+| `charges.markAsSafe()` | `charge.update()` with `{'fraud_details': {'user_report': 'safe'}}` | [Link](https://site.stripe.com/docs/api/charges/update?lang=node#update_charge-fraud_details-user_report) |
+| `charges.markAsFraudulent()` | `charge.update()` with `{'fraud_details': {'user_report': 'fraudulent'}}` | [Link](https://site.stripe.com/docs/api/charges/update?lang=node#update_charge-fraud_details-user_report) |
+| `customerCards.create()` | `customers.createSource()` | [Link](https://site.stripe.com/docs/api/cards/create?lang=node) |
+| `customerCards.list()` | `customers.listSources()` | [Link](https://stripe.com/docs/api/cards/list?lang=node)* |
+| `customerCards.retrieve()` | `customers.retrieveSource()` | [Link](https://stripe.com/docs/api/cards/retrieve?lang=node)* |
+| `customerCards.update()` | `customers.updateSource()` | [Link](https://stripe.com/docs/api/cards/update?lang=node)* |
+| `customerCards.del()` | `customers.deleteSource()` | [Link](https://stripe.com/docs/api/cards/delete?lang=node) |
+| `customers.createSubscription()` | `subscriptions.create()` | [Link](https://site.stripe.com/docs/api/subscriptions/create?lang=node) |
+| `customers.listSubscriptions()` | `subscriptions.list()` | [Link](https://site.stripe.com/docs/api/subscriptions/list?lang=node) |
+| `customers.retrieveSubscription()` | `subscriptions.retrieve()` | [Link](https://site.stripe.com/docs/api/subscriptions/retrieve?lang=node) |
+| `customers.updateSubscription()` | `subscriptions.update()` | [Link](https://site.stripe.com/docs/api/subscriptions/update?lang=node) |
+| `customers.cancelSubscription()` | `subscriptions.del()` | [Link](https://site.stripe.com/docs/api/subscriptions/cancel?lang=node) |
+| `customers.createCard()` | `customers.createSource()` | [Link](https://site.stripe.com/docs/api/cards/create?lang=node) |
+| `customers.listCards()` | `customers.listSources()` | [Link](https://stripe.com/docs/api/cards/list?lang=node)* |
+| `customers.retrieveCard()` | `customers.retrieveSource()` | [Link](https://stripe.com/docs/api/cards/retrieve?lang=node)* |
+| `customers.updateCard()` | `customers.updateSource()` | [Link](https://stripe.com/docs/api/cards/update?lang=node)* |
+| `customers.deleteCard()` | `customers.deleteSource()` | [Link](https://stripe.com/docs/api/cards/delete?lang=node) |
+| `customers.deleteSubscriptionDiscount()` | `subscriptions.deleteDiscount()` | [Link](https://stripe.com/docs/api/discounts/subscription_delete?lang=node) |
+| `customerSubscriptions.create()` | `subscriptions.create()` | [Link](https://site.stripe.com/docs/api/subscriptions/create?lang=node) |
+| `customerSubscriptions.list()` | `subscriptions.list()` | [Link](https://site.stripe.com/docs/api/subscriptions/list?lang=node) |
+| `customerSubscriptions.retrieve()` | `subscriptions.retrieve()` | [Link](https://site.stripe.com/docs/api/subscriptions/retrieve?lang=node) |
+| `customerSubscriptions.update()` | `subscriptions.update()` | [Link](https://site.stripe.com/docs/api/subscriptions/update?lang=node) |
+| `customerSubscriptions.cancel()` | `subscriptions.del()` | [Link](https://site.stripe.com/docs/api/subscriptions/cancel?lang=node) |
+| `fileUploads.create()` | `files.create()` | [Link](https://stripe.com/docs/api/files/create?lang=node) |
+| `fileUploads.list()` | `files.list()` | [Link](https://stripe.com/docs/api/files/list?lang=node) |
+| `fileUploads.retrieve()` | `files.retrieve()` | [Link](https://stripe.com/docs/api/files/retrieve?lang=node) |
+| `payouts.listTransactions()` | `balanceTransactions.list()` with `{'payout': <payout_id>}` | [Link](https://stripe.com/docs/api/balance/balance_history?lang=node#balance_history-payout)* |
+| `transfers.reverse()` | `transfers.createReversal()` | [Link](https://stripe.com/docs/api/transfer_reversals/create?lang=node) |
+| `transfers.cancel()` | `payouts.cancel()` | [Link](https://stripe.com/docs/api/payouts/cancel?lang=node) |
+| `transfers.listTransactions()` | `balanceTransactions.list()` with `{'payout': <payout_id>}` | [Link](https://stripe.com/docs/api/balance/balance_history?lang=node#balance_history-payout)* |
