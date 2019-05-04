@@ -1,5 +1,7 @@
 ## Removed methods
 
+The following table contains the list of deprecated methods which have been removed, as well as their replacement.
+
 | Removed method | Replacement | API Reference |
 |---|---|---|
 | `applicationFees.refund()` | `applicationFees.createRefund()` | [Link](https://stripe.com/docs/api/fee_refunds/create?lang=node) |
@@ -46,3 +48,5 @@
 | `transfers.reverse()` | `transfers.createReversal()` | [Link](https://stripe.com/docs/api/transfer_reversals/create?lang=node) |
 | `transfers.cancel()` | `payouts.cancel()` | [Link](https://stripe.com/docs/api/payouts/cancel?lang=node) |
 | `transfers.listTransactions()` | `balanceTransactions.list()` with `{'payout': <payout_id>}` | [Link](https://stripe.com/docs/api/balance/balance_history?lang=node#balance_history-payout)* |
+
+All methods under `recipientCards` have also been removed. These methods don't have any replacement -- recipients themselves have been deprecated for a long time and replaced by [Stripe Connect](https://stripe.com/docs/connect).
