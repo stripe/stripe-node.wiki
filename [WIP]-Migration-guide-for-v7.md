@@ -59,4 +59,4 @@ The following table contains the list of deprecated methods which have been remo
 | `transfers.listTransactions()` | `balanceTransactions.list()` with `{'payout': <payout_id>}` | [Link](https://stripe.com/docs/api/balance/balance_history?lang=node#balance_history-payout)* |
 | `transfers.reverse()` | `transfers.createReversal()` | [Link](https://stripe.com/docs/api/transfer_reversals/create?lang=node) |
 
-- The `getMetadata()` and `setMetadata` methods have been removed on all resources. [Metadata](https://stripe.com/docs/api/metadata?lang=node) can be retrieved using the standard `retrieve()` and `list()` methods, and set using the standard `create()` and `update()` methods.
+- The `getMetadata()` and `setMetadata()` methods have been removed on all resources. [Metadata](https://stripe.com/docs/api/metadata?lang=node) can be retrieved using the standard `retrieve()` and `list()` methods, and set using the standard `create()` and `update()` methods.
