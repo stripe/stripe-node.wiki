@@ -44,6 +44,7 @@ The following table contains the list of deprecated methods which have been remo
 | `fileUploads.create()` | `files.create()` | [Link](https://stripe.com/docs/api/files/create?lang=node) |
 | `fileUploads.list()` | `files.list()` | [Link](https://stripe.com/docs/api/files/list?lang=node) |
 | `fileUploads.retrieve()` | `files.retrieve()` | [Link](https://stripe.com/docs/api/files/retrieve?lang=node) |
+| `invoices.retrieveLines()` | `invoices.listLineItems()` | [Link](https://stripe.com/docs/api/invoices/invoice_lines?lang=node)* |
 | `payouts.listTransactions()` | `balanceTransactions.list()` with `{'payout': <payout_id>}` | [Link](https://stripe.com/docs/api/balance/balance_history?lang=node#balance_history-payout)* |
 | `recipientCards.create()` | None, use Connect instead | [Link](https://stripe.com/docs/connect) |
 | `recipientCards.del()` | None, use Connect instead | [Link](https://stripe.com/docs/connect) |
@@ -60,3 +61,9 @@ The following table contains the list of deprecated methods which have been remo
 | `transfers.reverse()` | `transfers.createReversal()` | [Link](https://stripe.com/docs/api/transfer_reversals/create?lang=node) |
 
 - The `getMetadata()` and `setMetadata()` methods have been removed on all resources. [Metadata](https://stripe.com/docs/api/metadata?lang=node) can be retrieved using the standard `retrieve()` and `list()` methods, and set using the standard `create()` and `update()` methods.
+
+## Modified methods
+
+- The `invoices.retrieveUpcoming()` method now accepts a single argument, an object with all the request parameters. Previously the customer ID and subscription ID could be passed as strings before the rest of the parameters.
+
+  E.g. `invoices.retrieveUpcoming('sub_123', {...})` is no longer valid. The new syntax is `invoices.retrieveUpcoming({subscription: 'sub_123', ...}).
