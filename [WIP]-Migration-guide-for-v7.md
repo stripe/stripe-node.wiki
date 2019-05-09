@@ -66,4 +66,4 @@ The following table contains the list of deprecated methods which have been remo
 
 - The `invoices.retrieveUpcoming()` method now accepts a single argument, an object with all the request parameters. Previously the customer ID and subscription ID could be passed as strings before the rest of the parameters.
 
-  E.g. `invoices.retrieveUpcoming('sub_123', {...})` is no longer valid. The new syntax is `invoices.retrieveUpcoming({subscription: 'sub_123', ...}).
+  E.g. `invoices.retrieveUpcoming('sub_123', {...})` is no longer valid. The new syntax is `invoices.retrieveUpcoming({subscription: 'sub_123', ...})`.
