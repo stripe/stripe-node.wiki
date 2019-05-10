@@ -1,3 +1,5 @@
+# Breaking changes
+
 ## Node versions
 
 The library no longer supports Node 4, 5, 7 or 9. Currently supported versions are: 6.0 or higher, 8.1 or higher, and 10.0 or higher. 
