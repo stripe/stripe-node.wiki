@@ -1,10 +1,10 @@
-# Breaking changes
+## Breaking changes
 
-## Node versions
+### Node versions
 
 The library no longer supports Node 4, 5, 7 or 9. Currently supported versions are: 6.0 or higher, 8.1 or higher, and 10.0 or higher. 
 
-## Removed methods
+### Removed methods
 
 The following table contains the list of deprecated methods which have been removed, as well as their replacement.
 
@@ -68,7 +68,7 @@ The following table contains the list of deprecated methods which have been remo
 
 - The `getMetadata()` and `setMetadata()` methods have been removed on all resources. [Metadata](https://stripe.com/docs/api/metadata?lang=node) can be retrieved using the standard `retrieve()` and `list()` methods, and set using the standard `create()` and `update()` methods.
 
-## Modified methods
+### Modified methods
 
 - The `invoices.retrieveUpcoming()` method now accepts a single argument, an object with all the request parameters. Previously the customer ID and subscription ID could be passed as strings before the rest of the parameters.
 
