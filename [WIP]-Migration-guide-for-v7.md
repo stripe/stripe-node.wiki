@@ -14,8 +14,8 @@ The following table contains the list of deprecated methods which have been remo
 | `charges.closeDispute()` | `disputes.close()` | [Link](https://site.stripe.com/docs/api/disputes/close?lang=node) |
 | `charges.createRefund()` | `refunds.create()` | [Link](https://site.stripe.com/docs/api/refunds/create?lang=node) |
 | `charges.listRefunds()` | `refunds.list()` | [Link](https://site.stripe.com/docs/api/refunds/list?lang=node) |
-| `charges.markAsSafe()` | `charge.update()` with `{'fraud_details': {'user_report': 'safe'}}` | [Link](https://site.stripe.com/docs/api/charges/update?lang=node#update_charge-fraud_details-user_report) |
-| `charges.markAsFraudulent()` | `charge.update()` with `{'fraud_details': {'user_report': 'fraudulent'}}` | [Link](https://site.stripe.com/docs/api/charges/update?lang=node#update_charge-fraud_details-user_report) |
+| `charges.markAsSafe()` | `charge.update()` with `{fraud_details: {user_report: 'safe'}}` | [Link](https://site.stripe.com/docs/api/charges/update?lang=node#update_charge-fraud_details-user_report) |
+| `charges.markAsFraudulent()` | `charge.update()` with `{fraud_details: {user_report: 'fraudulent'}}` | [Link](https://site.stripe.com/docs/api/charges/update?lang=node#update_charge-fraud_details-user_report) |
 | `charges.refund()` | `refunds.create()` | [Link](https://site.stripe.com/docs/api/refunds/create?lang=node) |
 | `charges.retrieveRefund()` | `refunds.retrieve()` | [Link](https://site.stripe.com/docs/api/refunds/retrieve?lang=node) |
 | `charges.updateDispute()` | `disputes.update()` | [Link](https://site.stripe.com/docs/api/disputes/update?lang=node) |
@@ -30,7 +30,7 @@ The following table contains the list of deprecated methods which have been remo
 | `customers.createSubscription()` | `subscriptions.create()` | [Link](https://site.stripe.com/docs/api/subscriptions/create?lang=node) |
 | `customers.deleteCard()` | `customers.deleteSource()` | [Link](https://stripe.com/docs/api/cards/delete?lang=node) |
 | `customers.deleteSubscriptionDiscount()` | `subscriptions.deleteDiscount()` | [Link](https://stripe.com/docs/api/discounts/subscription_delete?lang=node) |
-| `customers.listCards()` | `customers.listSources()` | [Link](https://stripe.com/docs/api/cards/list?lang=node)* |
+| `customers.listCards()` | `customers.listSources()` with `{object: 'card'}` | [Link](https://stripe.com/docs/api/cards/list?lang=node)* |
 | `customers.listSubscriptions()` | `subscriptions.list()` | [Link](https://site.stripe.com/docs/api/subscriptions/list?lang=node) |
 | `customers.retrieveCard()` | `customers.retrieveSource()` | [Link](https://stripe.com/docs/api/cards/retrieve?lang=node)* |
 | `customers.retrieveSubscription()` | `subscriptions.retrieve()` | [Link](https://site.stripe.com/docs/api/subscriptions/retrieve?lang=node) |
