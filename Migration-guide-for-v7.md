@@ -57,7 +57,7 @@ The following table contains the list of deprecated methods which have been remo
 | `fileUploads.retrieve()` | `files.retrieve()` | [Link](https://stripe.com/docs/api/files/retrieve?lang=node) |
 | `fileUploads.list()` | `files.list()` | [Link](https://stripe.com/docs/api/files/list?lang=node) |
 | `invoices.retrieveLines()` | `invoices.listLineItems()` | [Link](https://stripe.com/docs/api/invoices/invoice_lines?lang=node) |
-| `payouts.listTransactions()` | `balanceTransactions.list()` with `{'payout': <payout_id>}` | [Link](https://stripe.com/docs/api/balance/balance_history?lang=node#balance_history-payout) |
+| `payouts.listTransactions(payoutId)` | `balanceTransactions.list({payout: payoutId})` | [Link](https://stripe.com/docs/api/balance/balance_history?lang=node#balance_history-payout) |
 | `recipientCards.create()` | None, use Connect instead | [Link](https://stripe.com/docs/connect) |
 | `recipientCards.retrieve()` | None, use Connect instead | [Link](https://stripe.com/docs/connect) |
 | `recipientCards.update()` | None, use Connect instead | [Link](https://stripe.com/docs/connect) |
