@@ -68,8 +68,8 @@ The following table contains the list of deprecated methods which have been remo
 | `recipients.updateCard()` | None, use Connect instead | [Link](https://stripe.com/docs/connect) |
 | `recipients.deleteCard()` | None, use Connect instead | [Link](https://stripe.com/docs/connect) |
 | `recipients.listCards()` | None, use Connect instead | [Link](https://stripe.com/docs/connect) |
-| `transfers.cancel()` | `payouts.cancel()` | [Link](https://stripe.com/docs/api/payouts/cancel?lang=node) |
-| `transfers.listTransactions()` | `balanceTransactions.list()` with `{'payout': <payout_id>}` | [Link](https://stripe.com/docs/api/balance/balance_history?lang=node#balance_history-payout) |
+| `transfers.cancel(transferId)` | `payouts.cancel(payoutId)` | [Link](https://stripe.com/docs/api/payouts/cancel?lang=node) |
+| `transfers.listTransactions(transferId)` | `balanceTransactions.list({payout: payoutId})` | [Link](https://stripe.com/docs/api/balance/balance_history?lang=node#balance_history-payout) |
 | `transfers.reverse()` | `transfers.createReversal()` | [Link](https://stripe.com/docs/api/transfer_reversals/create?lang=node) |
 
 
