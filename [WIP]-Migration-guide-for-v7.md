@@ -1,8 +1,12 @@
+Version 7 of stripe's Node.js library contains some backwards incompatible changes. This guide will help you update your Stripe integration so that it keeps working as expected after you upgrade to v7.
+
 ## Breaking changes
 
 ### Node versions
 
-The library no longer supports Node 4, 5, 7 or 9. Currently supported versions are: 6.0 or higher, 8.1 or higher, and 10.0 or higher. 
+The library no longer supports Node 4, 5, 7 or 9.
+
+Currently supported versions are: 6.0 or higher, 8.1 or higher, and 10.0 or higher. 
 
 ### Removed methods
 
@@ -50,7 +54,7 @@ The following table contains the list of deprecated methods which have been remo
 | `fileUploads.create()` | `files.create()` | [Link](https://stripe.com/docs/api/files/create?lang=node) |
 | `fileUploads.list()` | `files.list()` | [Link](https://stripe.com/docs/api/files/list?lang=node) |
 | `fileUploads.retrieve()` | `files.retrieve()` | [Link](https://stripe.com/docs/api/files/retrieve?lang=node) |
-| `invoices.retrieveLines()` | `invoices.listLineItems()` | [Link](https://stripe.com/docs/api/invoices/invoice_lines?lang=node)* |
+| `invoices.retrieveLines()` | `invoices.listLineItems()` | [Link](https://stripe.com/docs/api/invoices/invoice_lines?lang=node) |
 | `payouts.listTransactions()` | `balanceTransactions.list()` with `{'payout': <payout_id>}` | [Link](https://stripe.com/docs/api/balance/balance_history?lang=node#balance_history-payout) |
 | `recipientCards.create()` | None, use Connect instead | [Link](https://stripe.com/docs/connect) |
 | `recipientCards.del()` | None, use Connect instead | [Link](https://stripe.com/docs/connect) |
@@ -67,6 +71,17 @@ The following table contains the list of deprecated methods which have been remo
 | `transfers.reverse()` | `transfers.createReversal()` | [Link](https://stripe.com/docs/api/transfer_reversals/create?lang=node) |
 
 - The `getMetadata()` and `setMetadata()` methods have been removed on all resources. [Metadata](https://stripe.com/docs/api/metadata?lang=node) can be retrieved using the standard `retrieve()` and `list()` methods, and set using the standard `create()` and `update()` methods.
+
+- Previously, it was possible to access "nested" resources using this form:
+```node
+const transferReversals = new resources.TransferReversal(stripe, {transferId: 'tr_123'});
+transferReversals.update('trr_123', params);
+```
+
+This is no longer possible. Nested resources must now be accessed via methods on their parent resources:
+```node
+stripe.transfers.updateReversal('tr_123', 'tr_123', params);
+```
 
 ### Modified methods
 
