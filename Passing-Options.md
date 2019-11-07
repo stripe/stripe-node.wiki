@@ -35,23 +35,25 @@ stripe.events.list({
 
 All methods can accept an optional `options` object containing one or more of the following:
 
- * `api_key` - [use a different API Key](https://stripe.com/docs/api/node#authentication) for this particular request;
- * `idempotency_key` - make your requests [idempotent](https://stripe.com/docs/api/node#idempotent_requests);
- * `stripe_account` - [authenticate as a Connected Account](https://stripe.com/docs/connect/authentication#stripe-account-header);
- * `stripe_version` - use [a specific/different Stripe API Version](https://stripe.com/docs/api/node#versioning) for this request;
+ * `apiKey` - [use a different API Key](https://stripe.com/docs/api/node#authentication) for this particular request;
+ * `idempotencyKey` - make your requests [idempotent](https://stripe.com/docs/api/node#idempotent_requests);
+ * `stripeAccount` - [authenticate as a Connected Account](https://stripe.com/docs/connect/authentication#stripe-account-header);
+ * `stripeVersion` - use [a specific/different Stripe API Version](https://stripe.com/docs/api/node#versioning) for this request;
+ * `maxNetworkRetries` - set the maximum amount of [network retries](https://github.com/stripe/stripe-node#network-retries) for this request; 
+ * `timeout` - set the maximum time in ms before the request [times out](https://github.com/stripe/stripe-node#configuring-timeout);
 
 This `options` object can be included as the last argument for any method:
 
 ```js
 // Just the Charge ID and an Idempotency Key:
 stripe.charges.refund(chargeId, {
-   idempotency_key: refundIdempotencyKey,
+   idempotencyKey: refundIdempotencyKey,
 });
 
 // All of the Charge ID, additional parameters, and an Idempotency Key:
 stripe.charges.refund(chargeId, {
   amount: 500,
 }, {
-   stripe_account: connectedAccountId,
+   stripeAccount: connectedAccountId,
 });
 ```
