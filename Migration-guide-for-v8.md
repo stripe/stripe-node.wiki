@@ -6,7 +6,7 @@ PR: https://github.com/stripe/stripe-node/pull/742
 
 In stripe-node version 8.0.0, we are releasing first-class TypeScript support, ending support for Node 6 (thus requiring Node 8, 10, or higher), and removing a few deprecated API resources and library methods (mostly internal constants and obscure uses of Errors). 
 
-Note that `stripe.usageRecords.create()` is now `stripe.subcscriptionItems.createUsageRecord()`, and `stripe.usageRecordSummaries.list()` is now `stripe.subscriptionItems.listUsageRecordSummaries()`. 
+Note that `stripe.usageRecords.create()` is now `stripe.subscriptionItems.createUsageRecord()`, and `stripe.usageRecordSummaries.list()` is now `stripe.subscriptionItems.listUsageRecordSummaries()`. 
 
 Options in snake_case have been changed to camelCase, and the `stripeVersion` request option is now `apiVersion`. Console warnings will be emitted if you use the old versions.
 
@@ -18,7 +18,7 @@ Many methods intended for private use are now marked as such; please let us know
 
 PR: https://github.com/stripe/stripe-node/pull/744
 
-- `stripe.usageRecords.create()` is now `stripe.subcscriptionItems.createUsageRecord()`
+- `stripe.usageRecords.create()` is now `stripe.subscriptionItems.createUsageRecord()`
 - `stripe.usageRecordSummaries.list()` is now `stripe.subscriptionItems.listUsageRecordSummaries()`
 
 ## Removed deprecated API resources
