@@ -50,3 +50,22 @@ switch (err.type) {
     break;
 }
 ```
+
+## Typescript
+
+When using Typescript, errors can be handled by first checking against the `Stripe.StripeError` type:
+
+```js
+stripe.customers.create({...}).then(
+  function(result) {},
+  function(err) {
+    if (err instanceof Stripe.StripeError) {
+      // Break down err based on err.type
+    } else {
+      // ...
+    }
+  }
+);
+```
+
+The error types are available in [types/Errors.d.ts](https://github.com/stripe/stripe-node/blob/master/types/Errors.d.ts).
