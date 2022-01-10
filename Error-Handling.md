@@ -56,6 +56,8 @@ switch (err.type) {
 When using Typescript, errors can be handled by first checking against the `Stripe.StripeError` type:
 
 ```js
+import Stripe from "stripe";
+
 stripe.customers.create({...}).then(
   function(result) {},
   function(err) {
