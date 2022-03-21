@@ -61,7 +61,7 @@ import Stripe from "stripe";
 stripe.customers.create({...}).then(
   function(result) {},
   function(err) {
-    if (err instanceof Stripe.StripeError) {
+    if (err instanceof Stripe.errors.StripeError) {
       // Break down err based on err.type
     } else {
       // ...
