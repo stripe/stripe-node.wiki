@@ -8,6 +8,7 @@ Major version release for API version 2020-08-27. "⚠️" symbol highlights bre
 * Change location of TypeScript definitions for `CreditNoteLineItemListPreviewParams`, `CreditNoteLineItemListPreviewParams.Line`, `CreditNoteLineItemListPreviewParams.Line.Type`, and `CreditNoteLineItemListPreviewParams.Line.Reason` interfaces from `CreditNoteLineItems.d.ts` to `CreditNotes.d.ts`.
 * Change type of `address`, `currency`, `delinquent`, `discount`, `invoice_prefix`, `name`, `phone`, and `preferred_locales` properties on `Customer` resource to be nullable.
 * Rename `InvoiceRetrieveUpcomingParams` to `InvoiceListUpcomingLinesParams`.
+* Change type of `id` property on `Invoice` resource to be nullable. The definition is used for both Invoice and UpcomingInvoice and does not always have an ID.
 
 ## ⚠️ Removed
 * Remove for `AlipayAccount`, `DeletedAlipayAccount`, `BitcoinReceiver`, `DeletedBitcoinReceiver`, `BitcoinTransaction`, and `BitcoinTransactionListParams` definitions.
