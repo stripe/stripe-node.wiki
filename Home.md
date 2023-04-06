@@ -3,6 +3,9 @@
    * [Migration guide for v8](wiki/Migration-guide-for-v8)
    * [Migration guide for v9](wiki/Migration-guide-for-v9)
    * [Migration guide for v10](wiki/Migration-guide-for-v10)
+   * [Migration guide for v11](wiki/Migration-guide-for-v11)
+   * [Migration guide for v12](wiki/Migration-guide-for-v12)
+
  * [Passing Options](wiki/Passing-Options)
  * [Error Handling](wiki/Error-Handling)
  * [REST API Version](wiki/REST-API-Version)
