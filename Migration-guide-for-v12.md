@@ -1,5 +1,4 @@
-# Migration Guide for v12
-
+# Version pinning
 In stripe-node v12, the library is now "pinned" to Stripe API Version `2022-11-15`. This means, unless you are explicitly specifying an API version, you must modify your Stripe integration to be compatible with `2022-11-15` to upgrade.
 
 ## Details
@@ -63,3 +62,5 @@ We believe this will lead to a better overall experience for stripe-node users.
 * This change aligns the default behavior of the library with the Typescript definitions and docstrings. This is useful to all users with Typescript-aware IDEs.
 * This change greates a simpler default experience for upgrading your Stripe version. Some users think of upgrading stripe-node in their package.json as "upgrading Stripe", and were surprised to discover the existence of a separate API version managed not in code but on the Dashboard.
 * Other Stripe libraries -- stripe-java, stripe-dotnet, and stripe-go -- already pin versions. We plan to eventually pin the version in all server-side Stripe libraries. This will allow Stripe Support, Stripe Docs, the Stripe Dashboard, and all library-aware Stripe surfaces to provide a simpler and more consistent experience, because the information relevant to your integration will be identified by a single version (the library version) instead of the combination of two separate versions.
+
+# Other changes
