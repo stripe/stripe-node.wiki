@@ -38,9 +38,10 @@ All methods can accept an optional `options` object containing one or more of th
  * `apiKey` - [use a different API Key](https://stripe.com/docs/api/node#authentication) for this particular request;
  * `idempotencyKey` - make your requests [idempotent](https://stripe.com/docs/api/node#idempotent_requests);
  * `stripeAccount` - [authenticate as a Connected Account](https://stripe.com/docs/connect/authentication#stripe-account-header);
- * `stripeVersion` - use [a specific/different Stripe API Version](https://stripe.com/docs/api/node#versioning) for this request;
+ * `apiVersion` - use [a specific/different Stripe API Version](https://stripe.com/docs/api/node#versioning) for this request;
  * `maxNetworkRetries` - set the maximum amount of [network retries](https://github.com/stripe/stripe-node#network-retries) for this request; 
  * `timeout` - set the maximum time in ms before the request [times out](https://github.com/stripe/stripe-node#configuring-timeout);
+ * `host` - set the hostname for this particular request
 
 This `options` object can be included as the last argument for any method:
 
