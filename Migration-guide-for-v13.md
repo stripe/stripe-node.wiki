@@ -34,13 +34,13 @@ stripe.subscriptions.cancel('sub_123');
 	* This value was not fully operational.
 * Remove support for `blik` on `Mandate.payment_method_details`, `PaymentMethodUpdateParams`, `SetupAttempt.payment_method_details`, `SetupIntent.payment_method_options`, `SetupIntentConfirmParams.payment_method_options`, `SetupIntentCreateParams.payment_method_options`, and `SetupIntentUpdateParams.payment_method_options`
 	* These fields were mistakenly released.
-* ⚠️Remove support for `acss_debit`, `affirm`, `au_becs_debit`, `bacs_debit`, `cashapp`, `sepa_debit`, and `zip` on `PaymentMethodUpdateParams`
+* Remove support for `acss_debit`, `affirm`, `au_becs_debit`, `bacs_debit`, `cashapp`, `sepa_debit`, and `zip` on `PaymentMethodUpdateParams`
 	  * These fields are empty.
-* ⚠️Remove support for `country` on `PaymentMethod.link`
+* Remove support for `country` on `PaymentMethod.link`
 	  * This field was not fully operational.
-* ⚠️Remove support for `recurring` on `PriceUpdateParams`
+* Remove support for `recurring` on `PriceUpdateParams`
 	  * This property should be set on create only.
-* ⚠️Remove support for `attributes`, `caption`, and `deactivate_on` on `ProductCreateParams`, `ProductUpdateParams`, and `Product`
+* Remove support for `attributes`, `caption`, and `deactivate_on` on `ProductCreateParams`, `ProductUpdateParams`, and `Product`
 	* These fields are not fully operational.
 
 ### Added
