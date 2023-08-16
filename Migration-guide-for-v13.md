@@ -12,6 +12,10 @@ This release includes breaking changes resulting from moving to use the new API 
 ```typescript
 // Before
 stripe.subscriptions.del('sub_123);
+
+// After
+stripe.subscriptions.cancel('sub_123');
+```
 * Remove support for values `custom_account_update` and `custom_account_verification` from enum `AccountLinkCreateParams.type`
 	* These values are not fully operational
 * Remove support for `available_on` on `BalanceTransactionListParams`
@@ -38,9 +42,6 @@ stripe.subscriptions.del('sub_123);
 	  * This property should be set on create only.
 * ⚠️Remove support for `attributes`, `caption`, and `deactivate_on` on `ProductCreateParams`, `ProductUpdateParams`, and `Product`
 	* These fields are not fully operational.
-// After
-stripe.subscriptions.cancel('sub_123');
-```
 
 ### Added
  * Add support for new values `verification_directors_mismatch`, `verification_document_directors_mismatch`, `verification_extraneous_directors`, and `verification_missing_directors` on enums `Account.future_requirements.errors[].code`, `Account.requirements.errors[].code`, `BankAccount.future_requirements.errors[].code`, and `BankAccount.requirements.errors[].code`
