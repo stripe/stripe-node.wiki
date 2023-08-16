@@ -11,7 +11,7 @@ This release includes breaking changes resulting from moving to use the new API 
 * Remove deprecated `del` method on `Subcriptions`. Please use the `cancel` method instead, which was introduced in [v9.14.0](https://github.com/stripe/stripe-node/blob/master/CHANGELOG.md#9140---2022-07-18):
 ```typescript
 // Before
-stripe.subscriptions.del('sub_123);
+stripe.subscriptions.del('sub_123');
 
 // After
 stripe.subscriptions.cancel('sub_123');
