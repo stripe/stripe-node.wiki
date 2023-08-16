@@ -1,6 +1,7 @@
 # DRAFT (v13 is not yet released)
 # Changes in 13.0.0 - 2023-8-16
 "⚠️" symbol highlights breaking changes.
+This release includes breaking changes resulting from moving to use the new API version "2023-08-16". To learn more about these changes to Stripe products, see https://stripe.com/docs/upgrades#2023-08-16
 
 ### ⚠️ Changed
 * Change the default behavior to perform 1 reattempt on retryable request failures (previously the default was 0). (https://github.com/stripe/stripe-node/pull/1803)
