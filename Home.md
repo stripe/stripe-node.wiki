@@ -24,7 +24,7 @@ Major version | API Version | Changelog
 13 | 2023-08-16  | [Migration guide for v13](https://github.com/stripe/stripe-node/wiki/Migration-guide-for-v13)
 12 | 2022-11-15 | [Migration guide for v12](https://github.com/stripe/stripe-node/wiki/Migration-guide-for-v12)
 
-Below are the changelog/migration guides for previous major versions of the stripe-node SDK
+Below are the changelog/migration guides for previous major versions of the stripe-node SDK where your default API version would be used unless you passed a specific API version yourself.
 
 Major version | Changelog
 ------|-----
