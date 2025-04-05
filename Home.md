@@ -18,6 +18,7 @@ Below is a list of major versions of the stripe-node SDK (from April 2023 onward
 
 Major version | API Version | Changelog
 -----|----|-----
+18 | 2025-03-31.basil | [Migration guide for v18](https://github.com/stripe/stripe-node/wiki/Migration-guide-for-v18)
 17 | 2024-09-30.acacia | [Changelog for v17](https://github.com/stripe/stripe-node/blob/master/CHANGELOG.md#1700---2024-10-01)
 16 | 2024-06-20 | [Changelog for v16](https://github.com/stripe/stripe-node/blob/master/CHANGELOG.md#1600---2024-06-24)
 15 | 2024-04-10 | [Changelog for v15](https://github.com/stripe/stripe-node/blob/master/CHANGELOG.md#1500---2024-04-10)
