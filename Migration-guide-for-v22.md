@@ -1,45 +1,31 @@
-This version uses API version `2026-03-25.dahlia`. If the format of this API version looks new to you, see our new [API release process](https://stripe.com/blog/introducing-stripes-new-api-release-process).
+Version 22 of the Node SDK continues to use the `2026-03-25.dahlia` API version introduced in version 21, so no Stripe-specific business logic needs to change if you're already on version 21. If you're upgrading from an older API version, see the [Dahlia API Changelog](https://docs.stripe.com/changelog/dahlia) for general migration assistance.
 
-Please review our API changelog for 2026-03-25.dahlia to understand all the breaking changes to the Stripe API, the reasons behind them and potential alternatives.
+This document describes the upgrade process for the SDK-specific breaking changes we introduced in version 22. There are two categories of breaking changes:
 
-The Node SDK specific changelog for v22 has the corresponding changes in the SDKs as well as SDK specific breaking changes.
+- Changes to exported TypeScript types
+- Changes to service method arguments
 
-Before v22.0.0, we maintained TypeScript types in a separate folder. In v22.0.0, we started generating most of our types using the TypeScript compiler instead of internal tooling.
-
-As part of this change, we adjusted how our CommonJS worked. While CJS is still supported, we highly recommend updating your integration to use ES modules, the modern packaging standard. Stripe packages support both importing systems today but we will move away from supporting CJS imports in the future. 
+As part of this change, we adjusted how our CommonJS worked. While CJS is still supported, we highly recommend updating your integration to use ES modules, the modern packaging standard. Stripe packages support both importing systems today but we will move away from supporting CJS imports in the future.
 
 ```javascript
-// CJS Import (Old)
+// CJS Import (before)
 const stripe = require("stripe");
 const stripeClient = new Stripe('sk_test...');
 
-// ESM Import (Recommended)
+// ESM Import (after)
 import Stripe from "stripe";
 ```
 
-## Breaking changes:
+## Breaking Typing Changes
 
-### 1\. types/ directory is removed \- TypeScript types are now inline with the TypeScript files
+Before v22.0.0, we maintained TypeScript types in a separate folder. In v22.0.0, we started generating most of our types using the TypeScript compiler instead of internal tooling.
 
-If you use `/// <reference types="stripe" />` directives pointing at the old types/path, remove them – they are no longer needed. TypeScript will resolve types automatically from the exports map.
 
-### 2\. Stripe is now a proper ES6 class (not a factory function)
+### The `types/` directory was removed
 
-The internal `createStripe()` factory function is replaced by an exported class Stripe. This is largely transparent, but has implications:
+If you use `/// <reference types="stripe/types" />` directives pointing at the old types/path, remove them - they are no longer needed. TypeScript will resolve types automatically from the exports map.
 
-* `new Stripe(“sk_test”)` is required.   
-  * Calling `Stripe(“sk_test..”)` without `new` still works for CJS (the wrapper handles it), but the preferred pattern is `new Stripe(key, config)`.  
-* `instanceof Stripe` now works correctly.
-
-```javascript
-// Before
-const stripeClient = Stripe("sk_test_...");
-
-// After
-const stripeClient = new Stripe("sk_test_...");
-```
-
-### 3\. Stripe.StripeContext is no longer exported as a type
+### `Stripe.StripeContext` is no longer exported as a type
 
 If you reference the `StripeContext` type from the Stripe namespace, you should now use `StripeContextType`:
 
@@ -50,7 +36,7 @@ const context: Stripe.StripeContext = new Stripe.StripeContext();
 const context: Stripe.StripeContextType = new Stripe.StripeContext();
 ```
 
-### 4\. Stripe.errors.StripeError type usage changed
+### `Stripe.errors.StripeError` type usage changed
 
 The type of Stripe.errors.StripeError is now the class constructor itself, not an instance type. If you were using it as a type for error instances:
 
@@ -66,20 +52,136 @@ let err: InstanceType<typeof Stripe.errors.StripeError>;
 let err: Stripe.ErrorType;
 ```
 
-### 5\. CJS Imports
+## Breaking Runtime Changes
 
-The CJS entry point no longer exports .default or .Stripe as separate properties. The export is just the constructor wrapper itself:
+For years, the Node SDK has supported more arguments to its service methods than the types imply. These were all supported despite none of them passing a type check:
+
+```ts
+stripe.customers.retrieve('cus_123', 'sk_test_123')
+stripe.customers.create({name: 'david', host: 'example.com'}, 'sk_test_123')
+stripe.customers.create({apiKey: 'sk_test_123'})
+stripe.customers.list(customers => {
+  // do something with customers
+})
+```
+
+To fix a few surprising bugs and inconsistencies in the SDK, we've changed the runtime code to match the type signature. Your code may need to be updated to continue working. The good news is that the type checker will hopefully make this straightforward by correctly flagging code that no longer works.
+
+### Remove Callback support for service methods
+
+Now that promises and `async` / `await` are widely available, we're discontinuing callback support for service methods (those that correspond to an API resource). To upgrade, use promises instead:
+
+```ts
+// ❌ before:
+stripe.customers.list(customers => {
+  // do something with customers
+})
+
+// ✅ after:
+const customers = await stripe.customers.list()
+// do something with customers
+
+// or:
+stripe.customers.list().then(customers =>
+  // do something with customers
+)
+```
+
+> [!NOTE]
+> Functions that took well-typed callbacks (like `autoPagingEach`) are unaffected by this change
+
+### No longer allow setting `host` per-request
+
+We used to allow altering the `host` of an API call on a per-request basis. It's still possible to change the host per-client, but the option is now ignored at the request level.
+
+```ts
+// ❌ before:
+const stripe = Stripe('sk_test_123')
+stripe.customers.retrieve('cus_123', undefined {host: 'localhost'})
+
+// ✅ after:
+const stripe = Stripe('sk_test_123', {host: 'localhost'})
+stripe.customers.retrieve('cus_123')
+```
+
+### `RequestOptions` must be the last arg (if present)
+
+Service methods that take optional `params` and `options` used to allow `options` in either order. Now you must pass `undefined` explicitly if you're not passing params:
+
+```ts
+// ❌ before:
+stripe.customers.retrieve('cus_123', {stripeAccount: 'acct_123'})
+
+// ✅ after:
+stripe.customers.retrieve('cus_123', undefined, {stripeAccount: 'acct_123'})
+```
+
+The new type signatures are explicit about this:
+
+```diff
+retrieve(
+  id: string,
+  params?: CustomerRetrieveParams,
+  options?: RequestOptions
+): Promise<Response<Customer | DeletedCustomer>>;
+- retrieve(
+-   id: string,
+-   options?: RequestOptions
+- ): Promise<Response<Customer | DeletedCustomer>>;
+```
+
+### Remove support for string API key arguments
+
+API keys must be passed as part of a `RequestOptions` argument:
+
+```ts
+// ❌ before:
+stripe.customers.retrieve('cus_123', 'sk_test_123')
+
+// ✅ after:
+stripe.customers.retrieve('cus_123', {apiKey: 'sk_test_123'})
+```
+
+### `Stripe` is now a proper ES6 class (not a factory function)
+
+The internal `createStripe()` factory function is replaced by an exported class Stripe. This is largely transparent, but has runtime implications:
+
+* the `new` operator is required to instantiate `Stripe`
+* `instanceof Stripe` now works correctly
 
 ```javascript
-// CJS Import (Old)
-const Stripe = require("stripe");
+// ❌ before:
+const stripeClient = Stripe("sk_test_...");
 
-// Also worked:
-const Stripe = require('stripe').Stripe;
+// ✅ after:
+const stripeClient = new Stripe("sk_test_...");
+```
+
+### CJS Imports have changed
+
+The CJS entry point no longer exports `.default` or `.Stripe` as separate properties. The export is just the constructor wrapper itself:
+
+```javascript
+// ❌ before:
+const { Stripe } = require('stripe');
+// or
 const Stripe = require('stripe').default;
 
-// After
+// ✅ after:
 const Stripe = require('stripe');
-const StripeClient = new Stripe('sk_test..');
-// .Stripe and .default are no longer available
+const StripeClient = new Stripe('sk_test...');
 ```
+
+### Removed some methods from `StripeResource`
+
+The following public methods have been removed from `StripeResource`:
+
+- `createFullPath`
+- `createResourcePathWithSymbols`
+- `extend`
+- `method`
+- `_joinUrlParts`
+
+They were always meant mostly for internal use and SDK construction and do not have 1:1 replacements.
+
+If you were making ad-hoc API requests to custom resources in tests, use `StripeResource._make_request` directly (but probably just [open an issue](https://github.com/stripe/stripe-node/issues) so we can better understand your use case).
