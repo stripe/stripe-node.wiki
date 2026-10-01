@@ -2,7 +2,7 @@
 
 This version uses API version `2026-09-30.endive`. If the format of this API version looks new to you, see our new [API release process](https://stripe.com/blog/introducing-stripes-new-api-release-process).
 
-Please review our API changelog for [`2026-09-30.endive`](https://docs.stripe.com/changelog/2026-09-30.endive) to understand all the breaking changes to the Stripe API, the reasons behind them and potential alternatives.
+Please review our API changelog for [`2026-09-30.endive`](https://docs.stripe.com/changelog#2026-09-30.endive) to understand all the breaking changes to the Stripe API, the reasons behind them and potential alternatives.
 
 The Node SDK specific [changelog for v23](https://github.com/stripe/stripe-node/blob/master/CHANGELOG.md#23-0-0) has the corresponding changes in the SDKs as well as SDK specific breaking changes.
 
